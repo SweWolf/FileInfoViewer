@@ -19,6 +19,33 @@ public static class HtmlReportGenerator
         return tempFile;
     }
 
+    private static readonly Lazy<string> FaviconData = new(BuildFaviconData);
+
+    private static string FaviconLink() =>
+        FaviconData.Value.Length == 0 ? "" : $"<link rel=\"icon\" type=\"image/png\" href=\"{FaviconData.Value}\">";
+
+    // The app's own icon, scaled down to 64x64 and inlined as a data URI (the embedded PNG is 1.2 MB).
+    private static string BuildFaviconData()
+    {
+        try
+        {
+            using var stream = Assembly.GetExecutingAssembly()
+                .GetManifestResourceStream("FileInfoViewer.Resources.FileInfoViewer.png");
+            if (stream == null) return "";
+            using var src = new System.Drawing.Bitmap(stream);
+            using var small = new System.Drawing.Bitmap(64, 64);
+            using (var g = System.Drawing.Graphics.FromImage(small))
+            {
+                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                g.DrawImage(src, 0, 0, 64, 64);
+            }
+            using var ms = new MemoryStream();
+            small.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+            return "data:image/png;base64," + Convert.ToBase64String(ms.ToArray());
+        }
+        catch { return ""; }
+    }
+
     private static string BuildHtml(FileInfoModel model)
     {
         var sb = new StringBuilder();
@@ -51,6 +78,7 @@ public static class HtmlReportGenerator
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="generator" content="FileInfoViewer v{{Assembly.GetExecutingAssembly().GetName().Version?.ToString(3) ?? "1.0.0"}} — {{DateTime.Now:yyyy-MM-dd HH:mm:ss}}">
 <title>File Info: {{H(model.FileName)}}</title>
+{{FaviconLink()}}
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f0f2f5; color: #1a1a2e; line-height: 1.6; }
