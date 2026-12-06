@@ -59,7 +59,7 @@ partial class MainForm
         // 
         createShortcutToolStripMenuItem.Name = "createShortcutToolStripMenuItem";
         createShortcutToolStripMenuItem.Size = new Size(165, 22);
-        createShortcutToolStripMenuItem.Text = "Create Shortcut...";
+        createShortcutToolStripMenuItem.Text = "Create shortcut...";
         createShortcutToolStripMenuItem.Click += btnCreateShortcut_Click;
         // 
         // menuSettings
@@ -103,7 +103,7 @@ partial class MainForm
         menuNewVersion.ForeColor = Color.Green;
         menuNewVersion.Name = "menuNewVersion";
         menuNewVersion.Size = new Size(142, 20);
-        menuNewVersion.Text = "New Version Available";
+        menuNewVersion.Text = "New version available";
         menuNewVersion.Visible = false;
         menuNewVersion.Click += menuNewVersion_Click;
         //
@@ -130,7 +130,7 @@ partial class MainForm
         lblFilePathLabel.Name = "lblFilePathLabel";
         lblFilePathLabel.Size = new Size(59, 17);
         lblFilePathLabel.TabIndex = 0;
-        lblFilePathLabel.Text = "File Path:";
+        lblFilePathLabel.Text = "File path:";
         // 
         // txtFilePath
         // 
@@ -174,7 +174,7 @@ partial class MainForm
         btnView.Name = "btnView";
         btnView.Size = new Size(140, 34);
         btnView.TabIndex = 3;
-        btnView.Text = "View File Info";
+        btnView.Text = "View file info";
         btnView.UseVisualStyleBackColor = false;
         btnView.Click += btnView_Click;
         // 

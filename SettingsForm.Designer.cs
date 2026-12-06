@@ -82,7 +82,7 @@ namespace FileInfoViewer
             grpFileDate.Size = new Size(360, 101);
             grpFileDate.TabIndex = 1;
             grpFileDate.TabStop = false;
-            grpFileDate.Text = "File Date";
+            grpFileDate.Text = "File date";
             // 
             // cboTimeZone
             // 
@@ -111,7 +111,7 @@ namespace FileInfoViewer
             chkShowSeconds.Name = "chkShowSeconds";
             chkShowSeconds.Size = new Size(102, 19);
             chkShowSeconds.TabIndex = 1;
-            chkShowSeconds.Text = "Show Seconds";
+            chkShowSeconds.Text = "Show seconds";
             chkShowSeconds.UseVisualStyleBackColor = true;
             chkShowSeconds.CheckedChanged += chkShowSeconds_CheckedChanged;
             // 
@@ -144,7 +144,7 @@ namespace FileInfoViewer
             lblHashHint.Name = "lblHashHint";
             lblHashHint.Size = new Size(114, 15);
             lblHashHint.TabIndex = 11;
-            lblHashHint.Text = "(0 = Hash Every File)";
+            lblHashHint.Text = "(0 = hash every file)";
             // 
             // lblHashMb
             // 
@@ -173,13 +173,13 @@ namespace FileInfoViewer
             lblHashSkip.Name = "lblHashSkip";
             lblHashSkip.Size = new Size(66, 15);
             lblHashSkip.TabIndex = 9;
-            lblHashSkip.Text = "Skip Above";
+            lblHashSkip.Text = "Skip above";
             // 
             // chkShowFileHashes
             // 
             cboFileHashes.DropDownStyle = ComboBoxStyle.DropDownList;
             cboFileHashes.FormattingEnabled = true;
-            cboFileHashes.Items.AddRange(new object[] { "No", "Yes", "Only on Executables" });
+            cboFileHashes.Items.AddRange(new object[] { "No", "Yes", "Only on executables" });
             cboFileHashes.Location = new Point(108, 137);
             cboFileHashes.Name = "cboFileHashes";
             cboFileHashes.Size = new Size(200, 23);
@@ -193,7 +193,7 @@ namespace FileInfoViewer
             lblFileHashes.Name = "lblFileHashes";
             lblFileHashes.Size = new Size(66, 15);
             lblFileHashes.TabIndex = 12;
-            lblFileHashes.Text = "File Hashes";
+            lblFileHashes.Text = "File hashes";
             // 
             // chkMarkOfTheWeb
             // 
@@ -215,7 +215,7 @@ namespace FileInfoViewer
             chkFileAttributes.Name = "chkFileAttributes";
             chkFileAttributes.Size = new Size(99, 19);
             chkFileAttributes.TabIndex = 2;
-            chkFileAttributes.Text = "File Attributes";
+            chkFileAttributes.Text = "File attributes";
             chkFileAttributes.UseVisualStyleBackColor = true;
             chkFileAttributes.CheckedChanged += chkFileAttributes_CheckedChanged;
             // 
@@ -234,7 +234,7 @@ namespace FileInfoViewer
             // 
             cboTextualData.DropDownStyle = ComboBoxStyle.DropDownList;
             cboTextualData.FormattingEnabled = true;
-            cboTextualData.Items.AddRange(new object[] { "None", "Formatted", "Raw data", "Both Formatted and Raw Data" });
+            cboTextualData.Items.AddRange(new object[] { "None", "Formatted", "Raw data", "Both formatted and raw data" });
             cboTextualData.Location = new Point(108, 225);
             cboTextualData.Name = "cboTextualData";
             cboTextualData.Size = new Size(200, 23);
@@ -248,7 +248,7 @@ namespace FileInfoViewer
             label3.Name = "label3";
             label3.Size = new Size(71, 15);
             label3.TabIndex = 1;
-            label3.Text = "Textual Data";
+            label3.Text = "Textual data";
             // 
             // cboShowCopyButton
             // 
@@ -268,7 +268,7 @@ namespace FileInfoViewer
             label2.Name = "label2";
             label2.Size = new Size(74, 15);
             label2.TabIndex = 1;
-            label2.Text = "Copy Button";
+            label2.Text = "Copy button";
             // 
             // grpLayout
             // 
@@ -337,7 +337,7 @@ namespace FileInfoViewer
             label4.Name = "label4";
             label4.Size = new Size(85, 15);
             label4.TabIndex = 1;
-            label4.Text = "Content Width";
+            label4.Text = "Content width";
             // 
             // groupBox1
             // 
@@ -347,7 +347,7 @@ namespace FileInfoViewer
             groupBox1.Size = new Size(362, 54);
             groupBox1.TabIndex = 3;
             groupBox1.TabStop = false;
-            groupBox1.Text = "Web Links";
+            groupBox1.Text = "Web links";
             // 
             // chkWebLinksClickable
             // 
@@ -412,7 +412,7 @@ namespace FileInfoViewer
             chkWarnWrongExtension.Name = "chkWarnWrongExtension";
             chkWarnWrongExtension.Size = new Size(136, 19);
             chkWarnWrongExtension.TabIndex = 0;
-            chkWarnWrongExtension.Text = "Wrong File Extension";
+            chkWarnWrongExtension.Text = "Wrong file extension";
             chkWarnWrongExtension.UseVisualStyleBackColor = true;
             chkWarnWrongExtension.CheckedChanged += chkWarnWrongExtension_CheckedChanged;
             // 
@@ -435,7 +435,7 @@ namespace FileInfoViewer
             chkCheckForUpdates.Name = "chkCheckForUpdates";
             chkCheckForUpdates.Size = new Size(181, 19);
             chkCheckForUpdates.TabIndex = 0;
-            chkCheckForUpdates.Text = "Check for Updates on Startup";
+            chkCheckForUpdates.Text = "Check for updates on startup";
             chkCheckForUpdates.UseVisualStyleBackColor = true;
             chkCheckForUpdates.CheckedChanged += chkCheckForUpdates_CheckedChanged;
             // 

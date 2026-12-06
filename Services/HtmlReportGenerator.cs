@@ -114,6 +114,9 @@ public static class HtmlReportGenerator
   .more-tags summary { padding: 0.6rem 1.4rem; font-size: 0.85rem; color: #1a73e8; cursor: pointer; }
   .more-tags summary:hover { background: #fafbff; }
   .more-tags[open] summary { border-bottom: 1px solid #f0f2f5; }
+  .inline-more { margin-top: .2rem; }
+  .inline-more summary { color: #1a73e8; cursor: pointer; font-size: .85rem; }
+  .inline-more[open] summary { margin-bottom: .2rem; }
   .size-big { font-size: 1.2rem; font-weight: 700; color: #0f3460; }
   .copy-btn { background: none; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;
               font-size: .75rem; padding: .1rem .35rem; margin-left: .5rem; color: #aaa;
@@ -172,14 +175,14 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         // Basic info card
         sb.AppendLine("""
   <div class="card">
-    <div class="card-header">📄 Basic Information</div>
+    <div class="card-header">📄 Basic information</div>
     <table>
 """);
-        Row(sb, "File Name", H(model.FileName) + CopyBtn(model.FileName, copyDisplay), raw: true);
+        Row(sb, "File name", H(model.FileName) + CopyBtn(model.FileName, copyDisplay), raw: true);
         Row(sb, "Extension", string.IsNullOrEmpty(model.Extension) ? "(none)" : model.Extension);
         Row(sb, "Directory", H(model.DirectoryPath) + CopyBtn(model.DirectoryPath, copyDisplay), raw: true);
         Row(sb, "Size", $"""<span class="size-big">{H(model.SizeFormatted)}</span> &nbsp;<span style="color:#999;font-size:.85rem;">({model.SizeBytes:N0} bytes)</span>""", raw: true);
-        Row(sb, "MIME Type", model.MimeType);
+        Row(sb, "MIME type", model.MimeType);
         if (showOwner) Row(sb, "Owner", model.Owner);
         sb.AppendLine("    </table></div>");
 
@@ -225,7 +228,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         // Attributes card
         if (showAttribs && !string.IsNullOrEmpty(model.FileAttributes))
         {
-            sb.AppendLine("""<div class="card"><div class="card-header">🏷️ File Attributes</div><div style="padding:1rem 1.4rem">""");
+            sb.AppendLine("""<div class="card"><div class="card-header">🏷️ File attributes</div><div style="padding:1rem 1.4rem">""");
             foreach (var attr in model.FileAttributes.Split(',', StringSplitOptions.TrimEntries))
                 sb.Append($"""<span class="attr-chip">{H(attr)}</span>""");
             sb.AppendLine("</div></div>");
@@ -242,7 +245,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
             if (web.ZoneText != null) Row(sb, "Zone", web.ZoneText);
             // "about:internet" is a placeholder some programs write when they don't know the address: no information
             if (web.HostUrl != null && !web.HostUrl.Trim().Equals("about:internet", StringComparison.OrdinalIgnoreCase)) Row(sb, "Downloaded From", WebAddress(web.HostUrl) + CopyBtn(web.HostUrl, copyDisplay), raw: true);
-            if (web.ReferrerUrl != null) Row(sb, "Referrer Page", WebAddress(web.ReferrerUrl) + CopyBtn(web.ReferrerUrl, copyDisplay), raw: true);
+            if (web.ReferrerUrl != null) Row(sb, "Referrer page", WebAddress(web.ReferrerUrl) + CopyBtn(web.ReferrerUrl, copyDisplay), raw: true);
             foreach (var (key, value) in web.Extra)
                 Row(sb, key, WebAddress(value) + CopyBtn(value, copyDisplay), raw: true);
             sb.AppendLine("  </table></div>");
@@ -253,7 +256,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🔑 File Hashes</div>
+  <div class="card-header">🔑 File hashes</div>
   <table>
 """);
             if (!string.IsNullOrEmpty(model.Md5))
@@ -270,25 +273,25 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">⚙️ Version Information</div>
+  <div class="card-header">⚙️ Version information</div>
   <table>
 """);
-            RowIfSet(sb, "Product Name", vi.ProductName);
-            RowIfSet(sb, "File Version", vi.FileVersion);
-            RowIfSet(sb, "Product Version", vi.ProductVersion);
+            RowIfSet(sb, "Product name", vi.ProductName);
+            RowIfSet(sb, "File version", vi.FileVersion);
+            RowIfSet(sb, "Product version", vi.ProductVersion);
             RowIfSet(sb, "Company", vi.CompanyName);
             RowIfSet(sb, "Description", vi.FileDescription);
             RowIfSet(sb, "Copyright", vi.Copyright);
             RowIfSet(sb, "Trademarks", vi.LegalTrademarks);
             RowIfSet(sb, "Comments", vi.Comments);
-            RowIfSet(sb, "Original Filename", vi.OriginalFilename);
-            RowIfSet(sb, "Internal Name", vi.InternalName);
-            RowIfSet(sb, "Private Build", vi.PrivateBuild);
-            RowIfSet(sb, "Special Build", vi.SpecialBuild);
+            RowIfSet(sb, "Original filename", vi.OriginalFilename);
+            RowIfSet(sb, "Internal name", vi.InternalName);
+            RowIfSet(sb, "Private build", vi.PrivateBuild);
+            RowIfSet(sb, "Special build", vi.SpecialBuild);
             RowIfSet(sb, "Language", vi.Language);
-            Row(sb, "Is Debug", vi.IsDebug ? "Yes" : "No");
-            Row(sb, "Is Pre-Release", vi.IsPreRelease ? "Yes" : "No");
-            Row(sb, "Is Patched", vi.IsPatched ? "Yes" : "No");
+            Row(sb, "Is debug", vi.IsDebug ? "Yes" : "No");
+            Row(sb, "Is pre-release", vi.IsPreRelease ? "Yes" : "No");
+            Row(sb, "Is patched", vi.IsPatched ? "Yes" : "No");
             sb.AppendLine("  </table></div>");
         }
 
@@ -297,15 +300,15 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🔧 .NET Assembly Information</div>
+  <div class="card-header">🔧 .NET assembly information</div>
   <table>
 """);
-            RowIfSet(sb, "Assembly Version", ai.AssemblyVersion);
-            RowIfSet(sb, "Target Framework", ai.TargetFramework);
+            RowIfSet(sb, "Assembly version", ai.AssemblyVersion);
+            RowIfSet(sb, "Target framework", ai.TargetFramework);
             RowIfSet(sb, "Architecture", ai.Architecture);
-            Row(sb, "Is Managed", ai.IsManaged ? "Yes" : "No");
+            Row(sb, "Is managed", ai.IsManaged ? "Yes" : "No");
             if (ai.ReferencedAssemblies.Count > 0)
-                Row(sb, "Referenced Assemblies", string.Join(", ", ai.ReferencedAssemblies.Select(H)));
+                Row(sb, $"Referenced assemblies ({ai.ReferencedAssemblies.Count})", ReferenceList(ai.ReferencedAssemblies, copyDisplay), raw: true);
             sb.AppendLine("  </table></div>");
         }
 
@@ -314,7 +317,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🖼️ Image Information</div>
+  <div class="card-header">🖼️ Image information</div>
   <table>
 """);
             if (img.IsVector)
@@ -328,8 +331,8 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
                 if (!string.IsNullOrEmpty(img.PixelFormat)) // not set for WebP/HEIC/AVIF (no GDI+ decoder)
                 {
                     Row(sb, "DPI", $"{img.HorizontalDpi:F1} × {img.VerticalDpi:F1}");
-                    Row(sb, "Pixel Format", img.PixelFormat);
-                    Row(sb, "Bit Depth", img.BitDepth.ToString());
+                    Row(sb, "Pixel format", img.PixelFormat);
+                    Row(sb, "Bit depth", img.BitDepth.ToString());
                 }
                 Row(sb, "Megapixels", $"{img.Width * (long)img.Height / 1_000_000.0:F2} MP");
             }
@@ -338,8 +341,8 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
             sb.AppendLine("  </table>");
 
             var textualMode = SettingsService.Current.TextualDataDisplay;
-            var showRaw       = textualMode is "Raw data" or "Both Formatted and Raw Data";
-            var showFormatted = textualMode is "Formatted" or "Both Formatted and Raw Data";
+            var showRaw       = textualMode is "Raw data" or "Both formatted and raw data";
+            var showFormatted = textualMode is "Formatted" or "Both formatted and raw data";
 
             var allExif = img.ExifTags
                 .Where(kv => showRaw || !kv.Key.StartsWith("PNG-tEXt", StringComparison.OrdinalIgnoreCase))
@@ -354,7 +357,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
             if (exifEntries.Count > 0)
             {
-                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">📷 EXIF / Metadata</div><table class="tag-table">""");
+                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">📷 EXIF / metadata</div><table class="tag-table">""");
                 foreach (var (key, value) in exifEntries)
                 {
                     var jsonHtml = TryRenderJson(value, copyDisplay);
@@ -369,7 +372,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
             if (showFormatted && img.PngTextChunks.Count > 0)
             {
-                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">📝 PNG Text Chunks</div><table class="tag-table">""");
+                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">📝 PNG text chunks</div><table class="tag-table">""");
                 foreach (var (keyword, text) in img.PngTextChunks.OrderBy(x => x.Key))
                 {
                     var jsonHtml = TryRenderJson(text, copyDisplay);
@@ -389,11 +392,11 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🤖 AI Origin</div>
+  <div class="card-header">🤖 AI origin</div>
   <table>
 """);
             Row(sb, "Origin", """<span class="attr-chip warn-chip">AI-generated</span>""", raw: true);
-            Row(sb, "Digital Source Type", aiType);
+            Row(sb, "Digital source type", aiType);
             Row(sb, "Verification", "Not signed. The image's XMP metadata says so, but anyone can add or remove that tag.");
             sb.AppendLine("  </table></div>");
         }
@@ -403,7 +406,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🤖 AI Origin (AIGC Label)</div>
+  <div class="card-header">🤖 AI origin (AIGC label)</div>
   <table>
 """);
             Row(sb, "Origin", $"""<span class="attr-chip warn-chip">{H(aigc.LabelText)}</span>""", raw: true);
@@ -418,7 +421,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🔏 Content Credentials (C2PA)</div>
+  <div class="card-header">🔏 Content credentials (C2PA)</div>
   <table>
 """);
             if (c2pa.IsAiGenerated)
@@ -428,7 +431,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
             if (c2pa.Actions.Count > 0)
                 Row(sb, "Actions", string.Join("<br>", c2pa.Actions.Select(H)), raw: true);
             if (c2pa.OtherAssertions.Count > 0)
-                Row(sb, "Also Contains", string.Join("<br>", c2pa.OtherAssertions.Select(H)), raw: true);
+                Row(sb, "Also contains", string.Join("<br>", c2pa.OtherAssertions.Select(H)), raw: true);
             Row(sb, "Verification", "Not checked. This is what the file claims; the signature itself is not verified here.");
             sb.AppendLine("  </table></div>");
         }
@@ -438,14 +441,14 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">📝 Text File Statistics</div>
+  <div class="card-header">📝 Text file statistics</div>
   <table>
 """);
             Row(sb, "Lines", $"{ti.LineCount:N0}");
             Row(sb, "Words", $"{ti.WordCount:N0}");
             Row(sb, "Characters", $"{ti.CharCount:N0}");
             Row(sb, "Encoding", ti.DetectedEncoding);
-            Row(sb, "BOM Present", ti.HasBom ? "Yes" : "No");
+            Row(sb, "BOM present", ti.HasBom ? "Yes" : "No");
             sb.AppendLine("  </table></div>");
         }
 
@@ -454,15 +457,15 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🎵 Audio Information</div>
+  <div class="card-header">🎵 Audio information</div>
   <table>
 """);
             RowIfSetCopy(sb, "Title",   aud.Title,   copyDisplay);
             RowIfSetCopy(sb, "Artist",  aud.Artist,  copyDisplay);
-            RowIfSet(sb, "Album Artist", aud.AlbumArtist);
+            RowIfSet(sb, "Album artist", aud.AlbumArtist);
             RowIfSet(sb, "Album", aud.Album);
             RowIfSet(sb, "Year", aud.Year);
-            RowIfSet(sb, "Track Number", aud.TrackNumber);
+            RowIfSet(sb, "Track number", aud.TrackNumber);
             RowIfSet(sb, "Genre", aud.Genre);
             RowIfSet(sb, "Composer", aud.Composer);
             RowIfSetCopy(sb, "Comment", aud.Comment, copyDisplay);
@@ -470,18 +473,18 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
             RowIfSet(sb, "Duration", aud.Duration);
             RowIfSet(sb, "Container", aud.Container);
             RowIfSet(sb, "Encoding", aud.Encoding);
-            RowIfSet(sb, "Bit Rate", aud.BitRate);
-            RowIfSet(sb, "Sample Rate", aud.SampleRate);
+            RowIfSet(sb, "Bit rate", aud.BitRate);
+            RowIfSet(sb, "Sample rate", aud.SampleRate);
             RowIfSet(sb, "Channels", aud.Channels);
-            RowIfSet(sb, "Bit Depth", aud.BitDepth);
+            RowIfSet(sb, "Bit depth", aud.BitDepth);
             RowIfSet(sb, "Software", aud.Software);
             sb.AppendLine("  </table>");
 
             if (aud.HasCoverArt && aud.CoverArtBase64 != null)
             {
-                var altText = string.IsNullOrWhiteSpace(aud.CoverArtDescription) ? "Cover Art" : H(aud.CoverArtDescription);
+                var altText = string.IsNullOrWhiteSpace(aud.CoverArtDescription) ? "Cover art" : H(aud.CoverArtDescription);
                 sb.AppendLine($$"""
-  <div class="card-header" style="border-top:1px solid #e8eaf0">🖼️ Cover Art</div>
+  <div class="card-header" style="border-top:1px solid #e8eaf0">🖼️ Cover art</div>
   <div style="padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1.4rem">
     <img src="data:{{aud.CoverArtMimeType}};base64,{{aud.CoverArtBase64}}"
          alt="{{altText}}"
@@ -505,7 +508,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
             if (aud.AllTags.Count > 0 || aud.MoreTags.Count > 0)
             {
-                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">🏷️ All Metadata Tags</div><table class="tag-table">""");
+                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">🏷️ All metadata tags</div><table class="tag-table">""");
                 foreach (var (key, value) in aud.AllTags.OrderBy(x => x.Key))
                     Row(sb, key, SmartFormatTagValue(key, value) + CopyBtn(value, copyDisplay), raw: true);
                 sb.AppendLine("  </table>");
@@ -520,7 +523,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🎬 Video Information</div>
+  <div class="card-header">🎬 Video information</div>
 """);
             // Description group (matches Windows Explorer Details tab)
             bool hasDesc = !string.IsNullOrEmpty(vid.Title) || !string.IsNullOrEmpty(vid.Subject)
@@ -605,7 +608,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
             if (vid.Tracks.Count > 0)
             {
-                sb.AppendLine("""  <div class="card-header" style="border-top:1px solid #e8eaf0">📼 Embedded Tracks</div><table>""");
+                sb.AppendLine("""  <div class="card-header" style="border-top:1px solid #e8eaf0">📼 Embedded tracks</div><table>""");
                 foreach (var tr in vid.Tracks.OrderBy(t => t.Number))
                 {
                     var codec   = !string.IsNullOrEmpty(tr.CodecName) ? tr.CodecName
@@ -631,9 +634,9 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
             if (vid.HasCoverArt && vid.CoverArtBase64 != null)
             {
-                var altText = string.IsNullOrWhiteSpace(vid.CoverArtDescription) ? "Cover Art" : H(vid.CoverArtDescription);
+                var altText = string.IsNullOrWhiteSpace(vid.CoverArtDescription) ? "Cover art" : H(vid.CoverArtDescription);
                 sb.AppendLine($$"""
-  <div class="card-header" style="border-top:1px solid #e8eaf0">🖼️ Cover Art</div>
+  <div class="card-header" style="border-top:1px solid #e8eaf0">🖼️ Cover art</div>
   <div style="padding:1.2rem 1.4rem;display:flex;align-items:flex-start;gap:1.4rem">
     <img src="data:{{vid.CoverArtMimeType}};base64,{{vid.CoverArtBase64}}"
          alt="{{altText}}"
@@ -657,7 +660,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
             if (vid.AllTags.Count > 0 || vid.MoreTags.Count > 0)
             {
-                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">🏷️ All Metadata Tags</div><table class="tag-table">""");
+                sb.AppendLine($"""  <div class="card-header" style="border-top:1px solid #e8eaf0">🏷️ All metadata tags</div><table class="tag-table">""");
                 foreach (var (key, value) in vid.AllTags.OrderBy(x => x.Key))
                 {
                     var jsonHtml = TryRenderJson(value, copyDisplay);
@@ -678,10 +681,10 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🗄️ SQLite Database</div>
+  <div class="card-header">🗄️ SQLite database</div>
   <table>
 """);
-            if (!string.IsNullOrEmpty(sq.SqliteVersion)) Row(sb, "SQLite Version", sq.SqliteVersion);
+            if (!string.IsNullOrEmpty(sq.SqliteVersion)) Row(sb, "SQLite version", sq.SqliteVersion);
 
             var schemaLine = new List<string>();
             if (sq.TableCount > 0) schemaLine.Add($"{sq.TableCount:N0} table{(sq.TableCount == 1 ? "" : "s")}");
@@ -691,15 +694,15 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 
             if (sq.PageSizeBytes > 0 && sq.PageCount > 0)
             {
-                Row(sb, "Page Size",  FormatSize(sq.PageSizeBytes));
+                Row(sb, "Page size",  FormatSize(sq.PageSizeBytes));
                 var usedPages = sq.PageCount - sq.FreePageCount;
                 var freeStr   = sq.FreePageCount > 0 ? $" ({FormatSize(sq.FreePageCount * sq.PageSizeBytes)} free)" : "";
-                Row(sb, "DB Size",    $"{FormatSize(usedPages * sq.PageSizeBytes)} used of {FormatSize(sq.PageCount * sq.PageSizeBytes)}{freeStr}");
+                Row(sb, "DB size",    $"{FormatSize(usedPages * sq.PageSizeBytes)} used of {FormatSize(sq.PageCount * sq.PageSizeBytes)}{freeStr}");
             }
 
             if (!string.IsNullOrEmpty(sq.TextEncoding)) Row(sb, "Encoding",     sq.TextEncoding);
-            if (!string.IsNullOrEmpty(sq.JournalMode))  Row(sb, "Journal Mode", sq.JournalMode);
-            if (sq.UserVersion   != 0) Row(sb, "User Version",    sq.UserVersion.ToString());
+            if (!string.IsNullOrEmpty(sq.JournalMode))  Row(sb, "Journal mode", sq.JournalMode);
+            if (sq.UserVersion   != 0) Row(sb, "User version",    sq.UserVersion.ToString());
             if (sq.ApplicationId != 0) Row(sb, "Application ID",  $"{sq.ApplicationId} (0x{sq.ApplicationId:X8})");
 
             sb.AppendLine("  </table>");
@@ -727,7 +730,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">📄 PDF Information</div>
+  <div class="card-header">📄 PDF information</div>
   <table>
 """);
             Row(sb, "Pages", pdf.IsEncrypted ? "Encrypted — cannot read" : pdf.PageCount.ToString("N0"));
@@ -763,7 +766,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">🎵 SID Music Information</div>
+  <div class="card-header">🎵 SID music information</div>
   <table>
 """);
             RowIfSetCopy(sb, "Title", sid.Title, copyDisplay);
@@ -771,22 +774,22 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
             RowIfSet(sb, "Released", sid.Released);
             Row(sb, "Format", $"{sid.Format} version {sid.Version}" + (sid.Format == "RSID" ? " (needs a real C64 environment)" : ""));
             Row(sb, "Songs", sid.Songs.ToString("N0"));
-            Row(sb, "Default Song", sid.StartSong.ToString("N0"));
+            Row(sb, "Default song", sid.StartSong.ToString("N0"));
             if (sid.Version >= 2)
             {
-                if (sid.Clock != "Unknown") Row(sb, "Video Standard", sid.Clock);
-                if (sid.SidModel != "Unknown") Row(sb, "SID Chip", sid.SidModel);
-                Row(sb, "SID Chips", sid.SidCount.ToString());
+                if (sid.Clock != "Unknown") Row(sb, "Video standard", sid.Clock);
+                if (sid.SidModel != "Unknown") Row(sb, "SID chip", sid.SidModel);
+                Row(sb, "SID chips", sid.SidCount.ToString());
                 if (sid.SecondSidAddress != 0)
                     Row(sb, "Second SID", $"${sid.SecondSidAddress:X4}" + (sid.SecondSidModel != "Unknown" ? $" ({sid.SecondSidModel})" : ""));
                 if (sid.ThirdSidAddress != 0)
                     Row(sb, "Third SID", $"${sid.ThirdSidAddress:X4}" + (sid.ThirdSidModel != "Unknown" ? $" ({sid.ThirdSidModel})" : ""));
             }
             Row(sb, "Timing", sid.StartSongUsesCia ? "CIA timer" : "Vertical blank (screen refresh)");
-            Row(sb, "Load Address", $"${sid.LoadAddress:X4}");
-            Row(sb, "Init Address", $"${sid.InitAddress:X4}");
-            Row(sb, "Play Address", sid.PlayAddress == 0 ? "None (set by the tune)" : $"${sid.PlayAddress:X4}");
-            Row(sb, "Data Size", FormatSize(sid.DataLength));
+            Row(sb, "Load address", $"${sid.LoadAddress:X4}");
+            Row(sb, "Init address", $"${sid.InitAddress:X4}");
+            Row(sb, "Play address", sid.PlayAddress == 0 ? "None (set by the tune)" : $"${sid.PlayAddress:X4}");
+            Row(sb, "Data size", FormatSize(sid.DataLength));
             sb.AppendLine("  </table></div>");
         }
 
@@ -795,14 +798,14 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">📡 Torrent Information</div>
+  <div class="card-header">📡 Torrent information</div>
   <table>
 """);
             if (tor.IsMagnetLink)
             {
                 Row(sb, "Type", "Magnet link (saved as .torrent)");
                 if (!string.IsNullOrEmpty(tor.MagnetLink))
-                    Row(sb, "Magnet Link",
+                    Row(sb, "Magnet link",
                         $"""<a href="{H(tor.MagnetLink)}">{H(tor.MagnetLink.Length > 80 ? tor.MagnetLink[..80] + "…" : tor.MagnetLink)}</a>""" + CopyBtn(tor.MagnetLink, copyDisplay),
                         raw: true);
             }
@@ -810,7 +813,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
             {
                 RowIfSet(sb, "Name", tor.Name);
                 RowIfSetCopy(sb, "Comment", tor.Comment, copyDisplay);
-                RowIfSet(sb, "Created By", tor.CreatedBy);
+                RowIfSet(sb, "Created by", tor.CreatedBy);
                 if (tor.CreationDate.HasValue)
                 {
                     var cd = tor.CreationDate.Value;
@@ -818,14 +821,14 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
                     Row(sb, "Created", cd.ToString(fmt) + " UTC");
                 }
                 if (!string.IsNullOrEmpty(tor.InfoHash))
-                    Row(sb, "Info Hash", $"""<span class="hash">{H(tor.InfoHash)}</span>""" + CopyBtn(tor.InfoHash, copyDisplay), raw: true);
+                    Row(sb, "Info hash", $"""<span class="hash">{H(tor.InfoHash)}</span>""" + CopyBtn(tor.InfoHash, copyDisplay), raw: true);
                 if (!string.IsNullOrEmpty(tor.MagnetLink))
-                    Row(sb, "Magnet Link",
+                    Row(sb, "Magnet link",
                         $"""<a href="{H(tor.MagnetLink)}">{H(tor.MagnetLink.Length > 70 ? tor.MagnetLink[..70] + "…" : tor.MagnetLink)}</a>""" + CopyBtn(tor.MagnetLink, copyDisplay),
                         raw: true);
-                if (tor.TotalSizeBytes > 0) Row(sb, "Total Size", FormatSize(tor.TotalSizeBytes));
-                if (tor.FileCount > 0) Row(sb, "File Count", $"{tor.FileCount:N0}");
-                if (tor.PieceSizeBytes > 0) Row(sb, "Piece Size", FormatSize(tor.PieceSizeBytes));
+                if (tor.TotalSizeBytes > 0) Row(sb, "Total size", FormatSize(tor.TotalSizeBytes));
+                if (tor.FileCount > 0) Row(sb, "File count", $"{tor.FileCount:N0}");
+                if (tor.PieceSizeBytes > 0) Row(sb, "Piece size", FormatSize(tor.PieceSizeBytes));
                 if (tor.IsPrivate) Row(sb, "Private", "Yes");
                 RowIfSet(sb, "Source", tor.Source);
                 RowIfSet(sb, "Publisher", tor.Publisher);
@@ -861,30 +864,30 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">💿 Disc Image</div>
+  <div class="card-header">💿 Disc image</div>
   <table>
 """);
             Row(sb, "Type", iso.Kind);
-            RowIfSet(sb, "Volume Label", iso.VolumeLabel);
-            RowIfSet(sb, "Disc Title", iso.DiscTitle);
+            RowIfSet(sb, "Volume label", iso.VolumeLabel);
+            RowIfSet(sb, "Disc title", iso.DiscTitle);
             var isoFmt = settings.ShowSeconds ? "yyyy-MM-dd HH:mm:ss" : "yyyy-MM-dd HH:mm";
             if (iso.Created.HasValue)  Row(sb, "Created",  iso.Created.Value.ToString(isoFmt) + " UTC");
             if (iso.Modified.HasValue && iso.Modified != iso.Created) Row(sb, "Modified", iso.Modified.Value.ToString(isoFmt) + " UTC");
             RowIfSet(sb, "Application", iso.Application);
             RowIfSet(sb, "Publisher", iso.Publisher);
-            RowIfSet(sb, "Prepared By", iso.Preparer);
-            if (iso.ImageBytes > 0) Row(sb, "Image Size", FormatSize(iso.ImageBytes));
+            RowIfSet(sb, "Prepared by", iso.Preparer);
+            if (iso.ImageBytes > 0) Row(sb, "Image size", FormatSize(iso.ImageBytes));
 
             var isoCounts = new List<string>();
             if (iso.FileCount > 0)   isoCounts.Add($"{iso.FileCount:N0} file{(iso.FileCount == 1 ? "" : "s")}");
             if (iso.FolderCount > 0) isoCounts.Add($"{iso.FolderCount:N0} folder{(iso.FolderCount == 1 ? "" : "s")}");
             if (isoCounts.Count > 0) Row(sb, "Contents", string.Join(", ", isoCounts) + (iso.TotalFileBytes > 0 ? $" ({FormatSize(iso.TotalFileBytes)})" : ""));
             if (iso.VideoStreamFiles > 0)
-                Row(sb, "Video Files", $"{iso.VideoStreamFiles:N0} M2TS file{(iso.VideoStreamFiles == 1 ? "" : "s")} ({FormatSize(iso.VideoStreamBytes)})");
+                Row(sb, "Video files", $"{iso.VideoStreamFiles:N0} M2TS file{(iso.VideoStreamFiles == 1 ? "" : "s")} ({FormatSize(iso.VideoStreamBytes)})");
             if (iso.RootItems.Count > 0)
-                Row(sb, "Top Level", string.Join(", ", iso.RootItems.Take(12)) + (iso.RootItems.Count > 12 ? ", …" : ""));
+                Row(sb, "Top level", string.Join(", ", iso.RootItems.Take(12)) + (iso.RootItems.Count > 12 ? ", …" : ""));
             Row(sb, "Bootable", iso.IsBootable ? "Yes" : "No");
-            if (iso.HasUdf) Row(sb, "UDF File System", "Yes");
+            if (iso.HasUdf) Row(sb, "UDF file system", "Yes");
             sb.AppendLine("  </table></div>");
 
             if (iso.Dvd is { } dvd)
@@ -898,7 +901,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 """);
                 if (dvd.MainTitle is { } main)
                 {
-                    Row(sb, "Main Title", $"Title {main.Number}, {Dur(main.Duration)}" + (main.Chapters > 0 ? $", {main.Chapters} chapters" : ""));
+                    Row(sb, "Main title", $"Title {main.Number}, {Dur(main.Duration)}" + (main.Chapters > 0 ? $", {main.Chapters} chapters" : ""));
                     if (main.Angles > 1) Row(sb, "Angles", main.Angles.ToString());
                 }
                 if (dvd.Titles.Count > 0) Row(sb, "Titles", dvd.Titles.Count.ToString());
@@ -928,7 +931,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             sb.AppendLine("""
 <div class="card">
-  <div class="card-header">📦 Archive Contents</div>
+  <div class="card-header">📦 Archive contents</div>
   <table>
 """);
             Row(sb, "Format", arc.Format);
@@ -1012,9 +1015,9 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         var isWebLink = url.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
                      || url.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
         if (isWebLink)
-            Row(sb, "Audio Source", $"""<a href="{H(url)}" target="_blank" rel="noopener noreferrer">{H(url)}</a>""" + CopyBtn(url, copyDisplay), raw: true);
+            Row(sb, "Audio source", $"""<a href="{H(url)}" target="_blank" rel="noopener noreferrer">{H(url)}</a>""" + CopyBtn(url, copyDisplay), raw: true);
         else
-            Row(sb, "Audio Source", H(url) + CopyBtn(url, copyDisplay), raw: true);
+            Row(sb, "Audio source", H(url) + CopyBtn(url, copyDisplay), raw: true);
     }
 
     private static void RowIfSet(StringBuilder sb, string label, string value)
@@ -1064,6 +1067,20 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             return $"""<code class="json-block">{H(trimmed)}</code>{CopyBtn(trimmed, copyDisplay)}""";
         }
+    }
+
+    /// <summary>One name per line. Over 5 names: the first 5, then a "Show N more" link that opens the rest. The copy button copies all names.</summary>
+    private static string ReferenceList(List<string> names, string copyDisplay)
+    {
+        const int Visible = 5;
+        var sb = new StringBuilder();
+        sb.Append(string.Join("<br>", names.Take(Visible).Select(H)));
+        if (names.Count > Visible)
+        {
+            var rest = names.Skip(Visible).ToList();
+            sb.Append($"""<details class="inline-more"><summary>Show {rest.Count} more</summary>{string.Join("<br>", rest.Select(H))}</details>""");
+        }
+        return sb + CopyBtn(string.Join("\n", names), copyDisplay);
     }
 
     private static string CopyBtn(string value, string display)

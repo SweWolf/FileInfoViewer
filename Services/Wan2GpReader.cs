@@ -31,7 +31,7 @@ internal static class Wan2GpReader
             return new TemplateResult(
             [
                 new("Prompt", GetValue(root, "prompt"), MultiLine: true),
-                new("Negative Prompt", GetValue(root, "negative_prompt"), MultiLine: true),
+                new("Negative prompt", GetValue(root, "negative_prompt"), MultiLine: true),
                 new("Seed", GetValue(root, "seed"), MultiLine: false),
             ]);
         }

@@ -22,12 +22,12 @@ A .NET 10 WinForms application that collects as much metadata as possible about 
 - **Dark mode** — Light, Dark, or follow the Windows setting (System)
 - **Prompt and Seed template** — for AI images and videos made with ComfyUI, Fooocus or Automatic1111 (PNG) or Wan2GP (MP4): a small window with the prompt, seed and a few more values, instead of the full report. Start it from a Send To shortcut
 - **Built-in help** — **Help > File Info Viewer Help** (F1) opens a help page that is included with the program, so it works without an internet connection
-- **Keyboard shortcuts** — F1 = Help, F6 = file path box, Alt+B = Browse, Ctrl+E = View File Info
-- **Update check** — a green **New Version Available** item appears in the menu bar when a newer version is on GitHub (can be turned off in Settings), and the About box shows the same
+- **Keyboard shortcuts** — F1 = Help, F6 = file path box, Alt+B = Browse, Ctrl+E = View file info
+- **Update check** — a green **New version available** item appears in the menu bar when a newer version is on GitHub (can be turned off in Settings), and the About box shows the same
 
 ---
 
-## Supported File Types
+## Supported file types
 
 | Type | What is collected |
 |---|---|
@@ -82,23 +82,23 @@ Suggested locations:
 - **Standalone**: place the single `FileInfoViewer.exe` directly in `C:\Program Files\SweWolfSoftware` or any folder of your choice.
 - **Multifile**: extract the zip into a dedicated subfolder, e.g. `C:\Program Files\SweWolfSoftware\FileInfoViewer`, to keep all files together.
 
-Once placed, use the built-in **Tools → Create Shortcut** option inside the app to add it to the Windows **Send To** menu for quick access from Explorer.
+Once placed, use the built-in **Tools → Create shortcut** option inside the app to add it to the Windows **Send To** menu for quick access from Explorer.
 
 ---
 
 ## Usage
 
-**GUI mode** — open the application, type or browse to a file path, then click **View File Info**.
+**GUI mode** — open the application, type or browse to a file path, then click **View file info**.
 
 **Drag and drop** — drag any file directly onto the application window.
 
-**Prompt and Seed template** — shows only the prompt, seed and a few other values of a ComfyUI, Fooocus or Automatic1111 PNG or a Wan2GP MP4 in a small window, instead of the HTML report. To use it from Explorer, choose **Tools → Create Shortcut** and tick **Send To menu: Prompt and Seed (Template 1)**. From the command line: `FileInfoViewer.exe -T1 "C:\path\to\file.png"`.
+**Prompt and Seed template** — shows only the prompt, seed and a few other values of a ComfyUI, Fooocus or Automatic1111 PNG or a Wan2GP MP4 in a small window, instead of the HTML report. To use it from Explorer, choose **Tools → Create shortcut** and tick **Send to menu: prompt and seed (Template 1)**. From the command line: `FileInfoViewer.exe -T1 "C:\path\to\file.png"`.
 
 **Command line / Send To** — pass the file path as an argument:
 ```
 FileInfoViewer.exe "C:\path\to\file.mp3"
 ```
-This makes it ideal for use via the Windows **Send To** menu — use the built-in **Tools → Create Shortcut** menu option inside the app to set it up.
+This makes it ideal for use via the Windows **Send To** menu — use the built-in **Tools → Create shortcut** menu option inside the app to set it up.
 
 ---
 
@@ -106,7 +106,7 @@ This makes it ideal for use via the Windows **Send To** menu — use the built-i
 
 Settings are stored at `%AppData%\SweWolfSoftware\FileInfoViewer\settings.json` and can be changed via **Tools → Settings**:
 
-### File Date
+### File date
 | Setting | Description |
 |---|---|
 | Time zone | Show timestamps in Local time, UTC, or Both |
@@ -119,7 +119,7 @@ Settings are stored at `%AppData%\SweWolfSoftware\FileInfoViewer\settings.json` 
 | Owner | Include the file owner row in the report |
 | File attributes | Include the file attributes section in the report |
 | Mark of the Web | Include where a downloaded file came from (zone, download address, referrer page); only shown for files that have it |
-| File hashes | Include MD5, SHA-1, and SHA-256 hashes in the report: No, Yes, or "Only on Executables" (the default: EXE, DLL, installers, scripts and similar). "Skip Above" sets the file size in MB above which hashing is skipped (default 500, 0 = hash every file) |
+| File hashes | Include MD5, SHA-1, and SHA-256 hashes in the report: No, Yes, or "Only on executables" (the default: EXE, DLL, installers, scripts and similar). "Skip above" sets the file size in MB above which hashing is skipped (default 500, 0 = hash every file) |
 | Textual data | How to display structured/JSON metadata: None, Formatted, Raw data, or Both |
 
 ### Layout
@@ -127,7 +127,7 @@ Settings are stored at `%AppData%\SweWolfSoftware\FileInfoViewer\settings.json` 
 |---|---|
 | Content width | Max width of the report content area: Narrow (800px), Normal (1100px), Wide (1400px), Very wide (1800px), Full width, or Custom (enter your own pixel or percentage value) |
 
-### Web Links
+### Web links
 | Setting | Description |
 |---|---|
 | Clickable | Render URLs found in metadata values as clickable hyperlinks (on by default) |
@@ -140,16 +140,16 @@ Settings are stored at `%AppData%\SweWolfSoftware\FileInfoViewer\settings.json` 
 ### Updates
 | Setting | Description |
 |---|---|
-| Check for Updates on Startup | Look for a newer version on GitHub when the program starts and show **New Version Available** in the menu bar (on by default) |
+| Check for updates on startup | Look for a newer version on GitHub when the program starts and show **New version available** in the menu bar (on by default) |
 
 ### Warnings
 | Setting | Description |
 |---|---|
-| Wrong File Extension | Warn when the content of a file doesn't match its extension (on by default) |
+| Wrong file extension | Warn when the content of a file doesn't match its extension (on by default) |
 
 ---
 
-## Building from Source
+## Building from source
 
 ```bash
 git clone https://github.com/SweWolf/FileInfoViewer.git
@@ -169,7 +169,7 @@ dotnet publish -p:PublishProfile=Standalone
 
 ---
 
-## Built With
+## Built with
 
 - [.NET 10 / Windows Forms](https://dotnet.microsoft.com/)
 - [MetadataExtractor](https://github.com/drewnoakes/metadata-extractor-dotnet) 2.9.0

@@ -60,7 +60,7 @@ internal static class PsdInfoReader
 
         var d = info.FormatDetails;
         d["Format"] = isPsb ? "Photoshop Large Document (PSB)" : "Photoshop Document (PSD)";
-        d["Color Mode"] = modeName;
+        d["Color mode"] = modeName;
         d["Channels"] = channels.ToString();
 
         // Color mode data (palette / duotone curves): skip
@@ -97,7 +97,7 @@ internal static class PsdInfoReader
             fs.Seek(next, SeekOrigin.Begin);
         }
         fs.Seek(resEnd, SeekOrigin.Begin);
-        if (hasIcc) d["ICC Profile"] = string.IsNullOrEmpty(iccName) ? "Embedded" : iccName;
+        if (hasIcc) d["ICC profile"] = string.IsNullOrEmpty(iccName) ? "Embedded" : iccName;
 
         // Layer and mask info
         long lmLen = (long)(isPsb ? U64() : U32());

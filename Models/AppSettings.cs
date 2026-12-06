@@ -20,8 +20,13 @@ public class AppSettings
     /// <summary>Whether to show the Mark of the Web section (where a downloaded file came from) in the HTML report.</summary>
     public bool ShowMarkOfTheWeb { get; set; } = true;
 
-    /// <summary>Whether to calculate and show file hashes: "No", "Yes", or "Only on Executables".</summary>
-    public string FileHashes { get; set; } = "Only on Executables";
+    /// <summary>Whether to calculate and show file hashes: "No", "Yes", or "Only on executables". An older "Only on Executables" is accepted too.</summary>
+    public string FileHashes
+    {
+        get => _fileHashes;
+        set => _fileHashes = string.Equals(value, "Only on Executables", StringComparison.OrdinalIgnoreCase) ? "Only on executables" : value;
+    }
+    private string _fileHashes = "Only on executables";
 
     /// <summary>Old on/off setting, read only so a stored "off" carries over to <see cref="FileHashes"/>. Never written.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
@@ -34,8 +39,13 @@ public class AppSettings
     /// <summary>Files larger than this many MB get no hashes (hashing a huge file takes long). 0 = no limit.</summary>
     public int HashMaxSizeMb { get; set; } = 500;
 
-    /// <summary>How to display textual/JSON metadata: "None", "Formatted", "Raw data", or "Both Formatted and Raw Data".</summary>
-    public string TextualDataDisplay { get; set; } = "Formatted";
+    /// <summary>How to display textual/JSON metadata: "None", "Formatted", "Raw data", or "Both formatted and raw data". An older "Both Formatted and Raw Data" is accepted too.</summary>
+    public string TextualDataDisplay
+    {
+        get => _textualDataDisplay;
+        set => _textualDataDisplay = string.Equals(value, "Both Formatted and Raw Data", StringComparison.OrdinalIgnoreCase) ? "Both formatted and raw data" : value;
+    }
+    private string _textualDataDisplay = "Formatted";
 
     /// <summary>Whether to render values starting with http:// or https:// as clickable hyperlinks.</summary>
     public bool WebLinksClickable { get; set; } = true;
@@ -52,7 +62,7 @@ public class AppSettings
     /// <summary>Unit for the custom content width: "px" or "%".</summary>
     public string CustomContentWidthUnit { get; set; } = "px";
 
-    /// <summary>Whether to look for a newer version on GitHub when the program starts (shows "New Version Available" in the menu bar).</summary>
+    /// <summary>Whether to look for a newer version on GitHub when the program starts (shows "New version available" in the menu bar).</summary>
     public bool CheckForUpdatesOnStartup { get; set; } = true;
 
     /// <summary>Application window color scheme: "Light", "Dark", or "System".</summary>

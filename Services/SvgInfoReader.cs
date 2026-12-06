@@ -77,9 +77,9 @@ internal static partial class SvgInfoReader
         if (!rootSeen) throw new InvalidDataException("Not a valid SVG file (no <svg> element).");
 
         if (generator.Length > 0) details["Created With"] = generator;
-        details["Element Count"] = elementCount.ToString("N0");
-        details["Embedded Images"] = imageCount.ToString("N0");
-        details["Contains Scripts"] = scriptCount > 0 ? $"Yes ({scriptCount})" : "No";
+        details["Element count"] = elementCount.ToString("N0");
+        details["Embedded images"] = imageCount.ToString("N0");
+        details["Contains scripts"] = scriptCount > 0 ? $"Yes ({scriptCount})" : "No";
     }
 
     private static void ReadRootAttributes(XmlReader reader, ImageInfoModel imageInfo, ref string generator)
@@ -90,10 +90,10 @@ internal static partial class SvgInfoReader
         var height  = reader.GetAttribute("height");
         var viewBox = reader.GetAttribute("viewBox");
 
-        if (!string.IsNullOrWhiteSpace(version)) details["SVG Version"] = version.Trim();
+        if (!string.IsNullOrWhiteSpace(version)) details["SVG version"] = version.Trim();
         if (!string.IsNullOrWhiteSpace(width))   details["Width"] = width.Trim();
         if (!string.IsNullOrWhiteSpace(height))  details["Height"] = height.Trim();
-        if (!string.IsNullOrWhiteSpace(viewBox)) details["View Box"] = viewBox.Trim();
+        if (!string.IsNullOrWhiteSpace(viewBox)) details["View box"] = viewBox.Trim();
 
         // Pixel size only when both are plain numbers or px (not %, cm, em, ...)
         if (TryParsePixels(width, out var w) && TryParsePixels(height, out var h))

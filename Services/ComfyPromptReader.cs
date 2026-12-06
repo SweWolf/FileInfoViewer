@@ -73,8 +73,8 @@ internal static class ComfyPromptReader
 
         return new TemplateResult(
         [
-            new(trace.Enhanced ? "Prompt (Before Enhancement)" : "Prompt", prompt, MultiLine: true),
-            new("Negative Prompt", negative, MultiLine: true),
+            new(trace.Enhanced ? "Prompt (before enhancement)" : "Prompt", prompt, MultiLine: true),
+            new("Negative prompt", negative, MultiLine: true),
             new("Seed", seed, MultiLine: false),
         ]);
     }

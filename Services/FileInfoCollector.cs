@@ -34,7 +34,7 @@ public static class FileInfoCollector
 
     private static readonly HashSet<string> AssemblyExtensions = [".exe", ".dll"];
 
-    /// <summary>Extensions treated as executables by the "Only on Executables" hash setting.</summary>
+    /// <summary>Extensions treated as executables by the "Only on executables" hash setting.</summary>
     private static readonly HashSet<string> ExecutableExtensions = new(StringComparer.OrdinalIgnoreCase)
     {
         ".exe", ".dll", ".sys", ".ocx", ".scr", ".cpl", ".com", ".msi", ".msix", ".appx",
@@ -153,7 +153,7 @@ public static class FileInfoCollector
         if (settings.ShowMarkOfTheWeb)
             model.WebOrigin = MarkOfTheWeb.Read(fi.FullName);
 
-        // Hashes: not computed when off, for non-executables in "Only on Executables" mode,
+        // Hashes: not computed when off, for non-executables in "Only on executables" mode,
         // or for files above the size limit (long waits)
         if (HashesWanted(settings, fi.Extension))
         {
@@ -488,7 +488,7 @@ public static class FileInfoCollector
             if (totalSeconds > 0)
             {
                 imageInfo.FormatDetails["Duration"] = $"{totalSeconds:0.##} seconds";
-                imageInfo.FormatDetails["Average Frame Rate"] = $"{frames.Count / totalSeconds:0.#} fps";
+                imageInfo.FormatDetails["Average frame rate"] = $"{frames.Count / totalSeconds:0.#} fps";
             }
         }
     }
@@ -1072,7 +1072,7 @@ public static class FileInfoCollector
                 {
                     // MetadataExtractor calls the time scale "TrackId"
                     if (rawTag.Type == MetadataExtractor.Formats.QuickTime.QuickTimeMovieHeaderDirectory.TagTimeScale)
-                        tagName = "Time Scale";
+                        tagName = "Time scale";
                     else if (raw is TimeSpan ts)
                         value = FormatTimecode(ts);
                 }
@@ -1246,14 +1246,14 @@ public static class FileInfoCollector
             catch { }
         }
 
-        // Referenced assemblies (up to 20)
+        // Referenced assemblies: all of them, sorted by name (the file lists them in the order the code first used them)
         var refs = new List<string>();
         foreach (var refHandle in metadataReader.AssemblyReferences)
         {
             var asmRef = metadataReader.GetAssemblyReference(refHandle);
             refs.Add(metadataReader.GetString(asmRef.Name));
-            if (refs.Count >= 20) break;
         }
+        refs.Sort(StringComparer.OrdinalIgnoreCase);
 
         model.AssemblyInfo = new AssemblyInfoModel
         {

@@ -16,7 +16,7 @@ public partial class SettingsForm : Form
         const string hashTip =
             "Calculates the MD5, SHA-1, and SHA-256 hashes of the file.\r\n" +
             "No: never. Yes: for every file.\r\n" +
-            "Only on Executables: only for programs and code that can run or install, such as " +
+            "Only on executables: only for programs and code that can run or install, such as " +
             ".exe, .dll, .sys, .msi, .bat, .cmd, .ps1, .vbs, .js, and .jar. " +
             "Pictures, documents, and media files get no hashes.";
         tip.SetToolTip(cboFileHashes, hashTip);
@@ -42,7 +42,7 @@ public partial class SettingsForm : Form
         // Number first: setting the checkbox can fire a save that would otherwise store the designer default
         numHashMaxSizeMb.Value    = Math.Clamp(settings.HashMaxSizeMb, (int)numHashMaxSizeMb.Minimum, (int)numHashMaxSizeMb.Maximum);
         var hashIndex = cboFileHashes.Items.IndexOf(settings.FileHashes);
-        cboFileHashes.SelectedIndex = hashIndex >= 0 ? hashIndex : 2; // default: "Only on Executables"
+        cboFileHashes.SelectedIndex = hashIndex >= 0 ? hashIndex : 2; // default: "Only on executables"
         UpdateHashLimitEnabled();
 
         var tdIndex = cboTextualData.Items.IndexOf(settings.TextualDataDisplay);
@@ -90,7 +90,7 @@ public partial class SettingsForm : Form
             ShowOwner            = chkOwner.Checked,
             ShowFileAttributes   = chkFileAttributes.Checked,
             ShowMarkOfTheWeb     = chkMarkOfTheWeb.Checked,
-            FileHashes           = cboFileHashes.SelectedItem?.ToString() ?? "Only on Executables",
+            FileHashes           = cboFileHashes.SelectedItem?.ToString() ?? "Only on executables",
             HashMaxSizeMb        = (int)numHashMaxSizeMb.Value,
             TextualDataDisplay   = cboTextualData.SelectedItem?.ToString() ?? "Formatted",
             WebLinksClickable    = chkWebLinksClickable.Checked,

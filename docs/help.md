@@ -7,29 +7,29 @@ it was downloaded from.
 
 ## Contents
 
-- [Getting Started](#getting-started)
-- [The Main Window](#the-main-window)
-- [The Report](#the-report)
-  - [Basic Information and Timestamps](#basic-information-and-timestamps)
+- [Getting started](#getting-started)
+- [The main window](#the-main-window)
+- [The report](#the-report)
+  - [Basic information and timestamps](#basic-information-and-timestamps)
   - [Warning](#warning)
   - [Mark of the Web](#mark-of-the-web)
-  - [File Hashes](#file-hashes)
+  - [File hashes](#file-hashes)
   - [Images](#images)
-  - [Is This AI-Generated?](#is-this-ai-generated)
+  - [Is this AI-generated?](#is-this-ai-generated)
   - [Audio](#audio)
   - [Video](#video)
-  - [Other File Types](#other-file-types)
-  - [Copy Buttons and Web Links](#copy-buttons-and-web-links)
+  - [Other file types](#other-file-types)
+  - [Copy buttons and web links](#copy-buttons-and-web-links)
 - [Settings](#settings)
-- [Create Shortcut](#create-shortcut)
-- [Prompt and Seed](#prompt-and-seed)
-- [Command Line](#command-line)
-- [Keyboard Shortcuts](#keyboard-shortcuts)
+- [Create shortcut](#create-shortcut)
+- [Prompt and seed](#prompt-and-seed)
+- [Command line](#command-line)
+- [Keyboard shortcuts](#keyboard-shortcuts)
 - [Troubleshooting](#troubleshooting)
 
-## Getting Started
+## Getting started
 
-### What You Need
+### What you need
 
 - Windows 10 (version 1607 or later) or Windows 11.
 - The [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0), but
@@ -38,46 +38,46 @@ it was downloaded from.
 Nothing is installed and nothing is written to the Windows registry. You can keep the program
 anywhere, for example on a USB drive.
 
-### Your First Report
+### Your first report
 
 1. Drag a file from File Explorer onto the window, **or** click the **...** button next to
-   **File Path** and choose a file.
+   **File path** and choose a file.
 2. The report opens in your default web browser.
 
-You can also type or paste a path into the **File Path** box and click **View File Info**
+You can also type or paste a path into the **File path** box and click **View file info**
 (or press Enter).
 
-## The Main Window
+## The main window
 
-- **File Path** is the file to look at. Click **...** to browse for it, or drag a file onto the
+- **File path** is the file to look at. Click **...** to browse for it, or drag a file onto the
   window. Dropping or browsing opens the report at once. You can also type or paste a path. A path
   copied with **Copy as path** in File Explorer can be pasted as it is: the quotes around it are
   removed. If you copy a file in File Explorer and press **Ctrl+V** in the window, that file is
   used, just as if you had dropped it.
-- **View File Info** opens the report for the path in the box.
+- **View file info** opens the report for the path in the box.
 
 The menus:
 
-- **Tools > Create Shortcut...** puts a shortcut to the program on the desktop, in the Start
+- **Tools > Create shortcut...** puts a shortcut to the program on the desktop, in the Start
   menu or in the Send To menu. See [Create Shortcut](#create-shortcut).
 - **Tools > Settings** opens the [settings](#settings).
 - **Help > File Info Viewer Help** opens this help (F1).
 - **Help > About** shows the version, the web address of the program and whether a newer version
   is available on GitHub. This needs an internet connection; without one, nothing is shown.
-- **New Version Available** appears in green at the right end of the menu bar when a newer
+- **New version available** appears in green at the right end of the menu bar when a newer
   version has been found on GitHub. Click it to open the download page. It is only checked when
-  **Check for Updates on Startup** is on in the settings, and needs an internet connection.
+  **Check for updates on startup** is on in the settings, and needs an internet connection.
 
 A message under the box tells you if something went wrong, for example if the file does not
 exist.
 
-## The Report
+## The report
 
 The report is one web page with several cards. It is saved as a temporary file and opened in
 your default browser. It needs no internet connection to be read, and you can save it from the
 browser if you want to keep it. A card appears only when the file has something to show for it.
 
-### Basic Information and Timestamps
+### Basic information and timestamps
 
 File name, extension, folder, size (in readable units and in bytes), MIME type and, if you choose
 to show it, the owner. The timestamps are the dates the file was created, modified and last
@@ -116,9 +116,9 @@ The note is part of the file on an NTFS drive. It is lost when the file is copie
 is not NTFS, when a cloud service removes it, or when you click **Unblock** in the file's
 properties. Many files simply do not have one. You can turn the card off in the settings.
 
-### File Hashes
+### File hashes
 
-The **File Hashes** card shows the MD5, SHA-1, and SHA-256 checksums of the file. Use them to check that a
+The **File hashes** card shows the MD5, SHA-1, and SHA-256 checksums of the file. Use them to check that a
 download is complete and not changed, or to compare two files.
 
 Calculating hashes of a very large file takes time. A small window shows the progress and has a
@@ -128,7 +128,7 @@ settings you can set a size limit: files above it are not hashed at all.
 ### Images
 
 For pictures the report shows the size in pixels, the resolution (DPI), the color format, the bit
-depth and the number of megapixels. Under **EXIF / Metadata** you find everything the picture
+depth and the number of megapixels. Under **EXIF / metadata** you find everything the picture
 stores about itself: the camera and lens, exposure, date, GPS position, the program that edited it
 and so on. Very technical tags that few people need (Lightroom settings, edit history, color
 profile details, the small embedded preview) are folded away under **Show N more technical
@@ -149,12 +149,12 @@ Special cases:
   image. Such text is shown nicely formatted, and you can choose in the settings how much you
   want to see.
 
-### Is This AI-Generated?
+### Is this AI-generated?
 
 Some files say so themselves. File Info Viewer shows three kinds of such information, each in its
 own card. The information comes from the file itself and is only shown, not checked.
 
-- **Content Credentials (C2PA)** is a digital signature that tools such as Google Gemini,
+- **Content credentials (C2PA)** is a digital signature that tools such as Google Gemini,
   Microsoft Designer and OpenAI add to pictures and videos. The card shows:
   - an **AI-generated** badge, when the file says it was made with AI;
   - the **Generator**, the **Author** when the file names one (for example the company behind the
@@ -169,9 +169,9 @@ own card. The information comes from the file itself and is only shown, not chec
 
   A file that was edited several times can have several signed steps (**Manifests**). It works for
   JPEG, PNG, MP4 and MOV files.
-- **AI Origin** appears for pictures that only have the plain "Digital Source Type" tag in their
+- **AI origin** appears for pictures that only have the plain "Digital Source Type" tag in their
   metadata, with no signature.
-- **AI Origin (AIGC Label)** appears for MP4 and MOV videos from Chinese AI services (for example
+- **AI origin (AIGC label)** appears for MP4 and MOV videos from Chinese AI services (for example
   Vidu). It shows the label, the service's code and the ID of the job.
 
 **Please remember:** a missing label proves nothing. Many programs and web sites remove this
@@ -185,13 +185,13 @@ Tags (title, artist, album, year, genre), lyrics, cover art, duration, bit rate,
 channels, the format and the program that encoded the file. All tags are listed under **All
 Metadata Tags**.
 
-**Audio Source** is the web page the file came from, shown as a link under the comment. It is read
+**Audio source** is the web page the file came from, shown as a link under the comment. It is read
 from the file's "audio source" tag. A WAV or M4A made with Suno has no such tag, but its comment
 holds the song's ID, and the link to the song's page is made from that.
 
 ### Video
 
-The **Video Information** card has the title and other description tags (an **Audio Source** link
+The **Video information** card has the title and other description tags (an **Audio source** link
 for an MP4 made with Suno, shown under the comment), then:
 
 - **Video**: media created, length, frame size, rotation, frame rate, data rate, total bit rate,
@@ -199,11 +199,11 @@ for an MP4 made with Suno, shown under the comment), then:
 - **Has chapters**: Yes with the number of chapters, or No. Click **Show N chapters** to see the
   start time and title of each chapter. This works for MKV, WebM, MP4 and MOV files.
 - **Audio**: data rate, sample rate and channels.
-- **Embedded Tracks**: the video, audio and subtitle tracks inside the file, with language and
+- **Embedded tracks**: the video, audio and subtitle tracks inside the file, with language and
   codec. This works for MKV, WebM, MP4 and MOV files.
-- **All Metadata Tags** and any cover art.
+- **All metadata tags** and any cover art.
 
-### Other File Types
+### Other file types
 
 - **Programs and libraries** (EXE, DLL): version information, and for .NET programs the target
   framework, the architecture and the assemblies they use.
@@ -222,7 +222,7 @@ for an MP4 made with Suno, shown under the comment), then:
 - **Text files**: lines, words, characters, the detected encoding and whether there is a byte order
   mark (BOM).
 
-### Copy Buttons and Web Links
+### Copy buttons and web links
 
 Next to many values there can be a small clipboard button that copies the value. Web addresses in
 the report can be clickable links. Both are set in the [settings](#settings).
@@ -236,58 +236,58 @@ Choose **Tools > Settings**. Changes are saved at once in
 
 - **Style**: **Light**, **Dark** or **System** (follows the Windows setting).
 
-### File Date
+### File date
 
 - **Time zone**: **Local**, **UTC** or **Both**.
-- **Show Seconds**: include seconds in all times.
+- **Show seconds**: include seconds in all times.
 
 ### Show
 
-- **Copy Button**: **No**, **Yes**, or **Yes on hover over**.
+- **Copy button**: **No**, **Yes**, or **Yes on hover over**.
 - **Owner**: show the owner of the file.
-- **File Attributes**: show attributes such as Read-only and Hidden.
+- **File attributes**: show attributes such as Read-only and Hidden.
 - **Mark of the Web**: show where a downloaded file came from.
-- **File Hashes**: show the MD5, SHA-1, and SHA-256 hashes. Choose **No**, **Yes**, or **Only on
+- **File hashes**: show the MD5, SHA-1, and SHA-256 hashes. Choose **No**, **Yes**, or **Only on
   Executables** (the default: programs, libraries, installers and scripts such as .exe, .dll, .msi,
-  .bat and .ps1). **Skip Above** sets the size in MB above which
+  .bat and .ps1). **Skip above** sets the size in MB above which
   a file is not hashed (500 by default; 0 means hash every file).
-- **Textual Data**: how to show text and JSON found in metadata: **None**, **Formatted**, **Raw
-  data** or **Both Formatted and Raw Data**.
+- **Textual data**: how to show text and JSON found in metadata: **None**, **Formatted**, **Raw
+  data** or **Both formatted and raw data**.
 
-### Web Links
+### Web links
 
 - **Clickable**: show web addresses in the report as links.
 
 ### Layout
 
-- **Content Width**: how wide the report is: **Narrow (800px)**, **Normal (1100px)**, **Wide
+- **Content width**: how wide the report is: **Narrow (800px)**, **Normal (1100px)**, **Wide
   (1400px)**, **Very wide (1800px)**, **Full width** or **Custom**. With **Custom**, enter a
   number and choose **Pixels** or **Percent**.
 
 ### Warnings
 
-- **Wrong File Extension**: warn when the content of a file does not match its extension.
+- **Wrong file extension**: warn when the content of a file does not match its extension.
 
 ### Updates
 
-- **Check for Updates on Startup**: look for a newer version on GitHub when the program starts.
-  When there is one, **New Version Available** appears in the menu bar. It is on by default.
+- **Check for updates on startup**: look for a newer version on GitHub when the program starts.
+  When there is one, **New version available** appears in the menu bar. It is on by default.
 
-## Create Shortcut
+## Create shortcut
 
-Choose **Tools > Create Shortcut...** to make shortcuts to the program. Tick where you want them:
+Choose **Tools > Create shortcut...** to make shortcuts to the program. Tick where you want them:
 
 - **Desktop**
 - **Start Menu (Programs)**
 - **Send To menu**: the program appears when you right-click a file in File Explorer and choose
   **Send to**. The report for that file opens at once.
-- **Send To menu: Prompt and Seed (Template 1)**: see [Prompt and Seed](#prompt-and-seed).
+- **Send to menu: prompt and seed (Template 1)**: see [Prompt and seed](#prompt-and-seed).
 
 Under **For:**, choose **Current user only** or **All users**. Shortcuts for all users may need
 administrator rights. Send To shortcuts are always for the current user only. A shortcut points to
 the EXE that is running now, so create it again if you move the program.
 
-## Prompt and Seed
+## Prompt and seed
 
 Pictures and videos made with ComfyUI, Fooocus or Automatic1111 (and programs like it, such as
 Forge) as PNG, or with Wan2GP as MP4, store the **Prompt**, the **Negative
@@ -295,11 +295,11 @@ Prompt** and the **Seed** that were used. This template opens a small window wit
 instead of the whole report, each with a button that copies it. A value the file does not have
 shows "(not found)".
 
-To use it, tick **Send To menu: Prompt and Seed (Template 1)** in **Create Shortcut**. Then
+To use it, tick **Send to menu: prompt and seed (Template 1)** in **Create shortcut**. Then
 right-click a picture or video in File Explorer and choose **Send to**, then **File Info Viewer -
 Prompt and Seed**. You can also start it from the command line, see below.
 
-## Command Line
+## Command line
 
 Give a file as the first argument to open its report without showing the main window:
 
@@ -313,16 +313,16 @@ To show the Prompt and Seed window instead of the report:
 FileInfoViewer.exe -T1 "C:\Pictures\image.png"
 ```
 
-## Keyboard Shortcuts
+## Keyboard shortcuts
 
 | Key | What it does |
 |---|---|
 | F1 | Open this help |
-| F6 | Go to the **File Path** box and select its text |
+| F6 | Go to the **File path** box and select its text |
 | Ctrl+V | Use a file copied in File Explorer (text is pasted as usual) |
 | Alt+B | Click **...** (browse for a file) |
-| Ctrl+E | Click **View File Info** |
-| Enter (in the **File Path** box) | View the file info |
+| Ctrl+E | Click **View file info** |
+| Enter (in the **File path** box) | View the file info |
 | Esc | Close the program |
 
 ## Troubleshooting
@@ -339,8 +339,8 @@ AI-Generated?](#is-this-ai-generated).
 copied from a drive that is not NTFS, do not have one, and it can be removed by cloud services or
 with **Unblock** in the file's properties.
 
-**The hashes are missing.** The file is larger than the **Skip Above** size in the settings, you
-canceled the calculation, or **File Hashes** is turned off.
+**The hashes are missing.** The file is larger than the **Skip above** size in the settings, you
+canceled the calculation, or **File hashes** is turned off.
 
 **The report does not open.** It is opened in your default web browser. Check that Windows has one
 set.
@@ -348,7 +348,7 @@ set.
 **Chapters or tracks are not shown for a video.** They are read for MKV, WebM, MP4 and MOV files.
 Other video formats show the basic information only.
 
-**No "New Version Available" or no information about new versions in About.** Both need an internet connection and
+**No "New version available" or no information about new versions in About.** Both need an internet connection and
 access to GitHub. Without them, nothing is shown. The check at startup can be turned off in the settings.
 
 You can find the program, the source code and the latest version at

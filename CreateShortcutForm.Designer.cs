@@ -55,7 +55,7 @@ namespace FileInfoViewer
             chkStartMenu.Location = new Point(15, 53);
             chkStartMenu.Name = "chkStartMenu";
             chkStartMenu.TabIndex = 1;
-            chkStartMenu.Text = "Start Menu (Programs)";
+            chkStartMenu.Text = "Start menu (Programs)";
             chkStartMenu.UseVisualStyleBackColor = true;
 
             // chkSendTo
@@ -63,7 +63,7 @@ namespace FileInfoViewer
             chkSendTo.Location = new Point(15, 78);
             chkSendTo.Name = "chkSendTo";
             chkSendTo.TabIndex = 2;
-            chkSendTo.Text = "Send To menu";
+            chkSendTo.Text = "Send to menu";
             chkSendTo.UseVisualStyleBackColor = true;
 
             // chkSendToTemplate1
@@ -71,7 +71,7 @@ namespace FileInfoViewer
             chkSendToTemplate1.Location = new Point(15, 103);
             chkSendToTemplate1.Name = "chkSendToTemplate1";
             chkSendToTemplate1.TabIndex = 3;
-            chkSendToTemplate1.Text = "Send To menu: Prompt and Seed (Template 1)";
+            chkSendToTemplate1.Text = "Send to menu: prompt and seed (Template 1)";
             chkSendToTemplate1.UseVisualStyleBackColor = true;
 
             // grpFor
@@ -116,7 +116,7 @@ namespace FileInfoViewer
             lblSendToNote.Location = new Point(12, 269);
             lblSendToNote.Name = "lblSendToNote";
             lblSendToNote.TabIndex = 3;
-            lblSendToNote.Text = "* Send To shortcut is always for current user only.";
+            lblSendToNote.Text = "* Send to shortcut is always for current user only.";
 
             // btnOK
             btnOK.Location = new Point(212, 290);
@@ -153,7 +153,7 @@ namespace FileInfoViewer
             MinimizeBox = false;
             Name = "CreateShortcutForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "Create Shortcut";
+            Text = "Create shortcut";
             grpLocation.ResumeLayout(false);
             grpLocation.PerformLayout();
             grpFor.ResumeLayout(false);

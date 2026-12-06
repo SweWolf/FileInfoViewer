@@ -282,24 +282,24 @@ public static class C2paReader
             var orgName = org.Success ? (org.Groups[1].Success ? org.Groups[1].Value : org.Groups[2].Value) : null;
             info.Summary.Add(new("Signed By", orgName ?? cn ?? signer.Subject));
             var issuer = signer.GetNameInfo(X509NameType.SimpleName, true);
-            if (!string.IsNullOrEmpty(issuer)) info.Summary.Add(new("Certificate Issuer", issuer));
-            info.Summary.Add(new("Certificate Valid", $"{signer.NotBefore:yyyy-MM-dd} to {signer.NotAfter:yyyy-MM-dd}"));
+            if (!string.IsNullOrEmpty(issuer)) info.Summary.Add(new("Certificate issuer", issuer));
+            info.Summary.Add(new("Certificate valid", $"{signer.NotBefore:yyyy-MM-dd} to {signer.NotAfter:yyyy-MM-dd}"));
             // No trust list here, so only flag what the certificate says about itself
             var certNames = signer.Subject + " " + signer.Issuer;
             if (certNames.Contains("ephemeral", StringComparison.OrdinalIgnoreCase)
                 || certNames.Contains("local use only", StringComparison.OrdinalIgnoreCase))
-                info.Summary.Add(new("Certificate Note", "Temporary self-made certificate: it does not confirm who signed the file"));
+                info.Summary.Add(new("Certificate note", "Temporary self-made certificate: it does not confirm who signed the file"));
             else if (signer.SubjectName.RawData.AsSpan().SequenceEqual(signer.IssuerName.RawData))
-                info.Summary.Add(new("Certificate Note", "Self-signed: the signer's identity is not independently confirmed"));
+                info.Summary.Add(new("Certificate note", "Self-signed: the signer's identity is not independently confirmed"));
         }
         if (timestamps.Count > 0)
         {
-            info.Summary.Add(new(timestamps.Count > 1 ? "First Signed (UTC)" : "Signed (UTC)", timestamps[0].ToString("yyyy-MM-dd HH:mm:ss")));
+            info.Summary.Add(new(timestamps.Count > 1 ? "First signed (UTC)" : "Signed (UTC)", timestamps[0].ToString("yyyy-MM-dd HH:mm:ss")));
             if (timestamps.Count > 1 && timestamps[^1] != timestamps[0])
-                info.Summary.Add(new("Last Signed (UTC)", timestamps[^1].ToString("yyyy-MM-dd HH:mm:ss")));
+                info.Summary.Add(new("Last signed (UTC)", timestamps[^1].ToString("yyyy-MM-dd HH:mm:ss")));
         }
         info.Summary.Add(new("Manifests", manifests.Count.ToString()));
-        if (manifests[^1].Label is { Length: > 0 } id) info.Summary.Add(new("Active Manifest", id));
+        if (manifests[^1].Label is { Length: > 0 } id) info.Summary.Add(new("Active manifest", id));
         return info;
     }
 
