@@ -115,7 +115,7 @@ Settings are stored at `%AppData%\SweWolfSoftware\FileInfoViewer\settings.json` 
 ### Show
 | Setting | Description |
 |---|---|
-| Copy button | Show a clipboard copy button next to metadata values (No / Yes / Yes on hover) |
+| Copy/open button | Show a clipboard copy button next to metadata values, and an open-as-tree button next to JSON text (No / Yes / Yes on hover) |
 | Owner | Include the file owner row in the report |
 | File attributes | Include the file attributes section in the report |
 | Mark of the Web | Include where a downloaded file came from (zone, download address, referrer page); only shown for files that have it |

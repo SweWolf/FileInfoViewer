@@ -147,7 +147,7 @@ function decodeUni(s){return s.replace(/\\u([0-9a-fA-F]{4})/g,function(_,h){retu
 function trimUrl(u){for(;;){if(!u.length)break;var l=u[u.length-1];if(l==='.'||l===','||l===';'||l===':'){u=u.slice(0,-1);continue;}if(l===')'){var a=(u.match(/\(/g)||[]).length,b=(u.match(/\)/g)||[]).length;if(b>a){u=u.slice(0,-1);continue;} }if(l===']'){var c=(u.match(/\[/g)||[]).length,d=(u.match(/\]/g)||[]).length;if(d>c){u=u.slice(0,-1);continue;} }break;}return u;}
 function linkifyInStr(raw){var re=/(https?:\/\/[^\s"\\]+)/g,out='',last=0,m;while((m=re.exec(raw))!==null){out+=esc(raw.slice(last,m.index));var u=trimUrl(m[1]);out+='<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(u)+'</a>'+esc(m[1].slice(u.length));last=m.index+m[0].length;}return out+esc(raw.slice(last));}
 function highlightJson(el){
-  var t=el.textContent;
+  var t=el.textContent; el._raw=t;
   el.innerHTML=t.replace(/("(?:\\u[0-9a-fA-F]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(?:true|false)\b|\bnull\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,function(m){
     if(/^"/.test(m)){if(/:$/.test(m)){var ki=decodeUni(m.slice(1,m.length-2));return'<span class="jk">"'+esc(ki)+'":</span>';}var inner=decodeUni(m.slice(1,m.length-1));return'<span class="js">"'+(webLinksClickable?linkifyInStr(inner):esc(inner))+'"</span>';}
     if(m==='true'||m==='false')return'<span class="jb">'+m+'</span>';
@@ -156,9 +156,17 @@ function highlightJson(el){
   });
 }
 document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.json-block').forEach(highlightJson);});
+function openJsonView(btn){
+  var blk=btn.parentNode.querySelector('.json-block'); if(!blk||blk._raw==null)return;
+  var tr=btn.closest('tr'); var title=tr&&tr.firstElementChild?tr.firstElementChild.textContent.trim():'JSON';
+  var data='var DATA_TEXT='+JSON.stringify(blk._raw).replace(/</g,'\\u003c')+';var TITLE='+JSON.stringify(title).replace(/</g,'\\u003c')+';';
+  var html=document.getElementById('viewer-tpl').innerHTML.replace('/*DATA*/',function(){return data;});
+  window.open(URL.createObjectURL(new Blob([html],{type:'text/html'})),'_blank');
+}
 </script>
 </head>
 <body>
+<template id="viewer-tpl">{{JsonViewerPage.Template}}</template>
 <div class="header">
   <div class="icon">{{icon}}</div>
   <div>
@@ -1061,7 +1069,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
         {
             using var doc = JsonDocument.Parse(trimmed, _lenientJson);
             var pretty = JsonSerializer.Serialize(doc.RootElement, _prettyJson);
-            return $"""<code class="json-block">{H(pretty)}</code>{CopyBtn(pretty, copyDisplay)}""";
+            return $"""<code class="json-block">{H(pretty)}</code>{CopyBtn(pretty, copyDisplay)}{OpenViewBtn(copyDisplay)}""";
         }
         catch
         {
@@ -1081,6 +1089,14 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
             sb.Append($"""<details class="inline-more"><summary>Show {rest.Count} more</summary>{string.Join("<br>", rest.Select(H))}</details>""");
         }
         return sb + CopyBtn(string.Join("\n", names), copyDisplay);
+    }
+
+    /// <summary>The button that opens a JSON block as a structured, foldable page in a new tab (see JsonViewerPage).</summary>
+    private static string OpenViewBtn(string display)
+    {
+        if (display == "No") return "";   // shown like the copy button (Settings > Copy / open button)
+        var cls = display == "Yes on hover over" ? "copy-btn copy-hover" : "copy-btn";
+        return $"""<button class="{cls}" title="Open in a new tab as a structured view" onclick="openJsonView(this)"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" style="vertical-align:-2px"><path d="M9 2h5v5M14 2 7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5"/></svg></button>""";
     }
 
     private static string CopyBtn(string value, string display)

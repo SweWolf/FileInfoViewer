@@ -227,6 +227,11 @@ for an MP4 made with Suno, shown under the comment), then:
 Next to many values there can be a small clipboard button that copies the value. Web addresses in
 the report can be clickable links. Both are set in the [settings](#settings).
 
+Next to a block of JSON text (such as the `prompt` and `workflow` of an AI picture) there is also an
+**open** button (an arrow). It opens the JSON in a new browser tab as a tree: parts fold open and
+closed, long texts are shown as readable paragraphs, links between ComfyUI nodes can be clicked, and a
+search box finds keys and values. The open button is shown or hidden together with the copy button.
+
 ## Settings
 
 Choose **Tools > Settings**. Changes are saved at once in
@@ -243,7 +248,7 @@ Choose **Tools > Settings**. Changes are saved at once in
 
 ### Show
 
-- **Copy button**: **No**, **Yes**, or **Yes on hover over**.
+- **Copy/open button**: **No**, **Yes**, or **Yes on hover over**. It sets both the copy button and the open button next to JSON text.
 - **Owner**: show the owner of the file.
 - **File attributes**: show attributes such as Read-only and Hidden.
 - **Mark of the Web**: show where a downloaded file came from.

@@ -255,9 +255,9 @@ namespace FileInfoViewer
             cboShowCopyButton.DropDownStyle = ComboBoxStyle.DropDownList;
             cboShowCopyButton.FormattingEnabled = true;
             cboShowCopyButton.Items.AddRange(new object[] { "No", "Yes", "Yes on hover over" });
-            cboShowCopyButton.Location = new Point(108, 26);
+            cboShowCopyButton.Location = new Point(128, 26);
             cboShowCopyButton.Name = "cboShowCopyButton";
-            cboShowCopyButton.Size = new Size(200, 23);
+            cboShowCopyButton.Size = new Size(180, 23);
             cboShowCopyButton.TabIndex = 0;
             cboShowCopyButton.SelectedIndexChanged += cboShowCopyButton_SelectedIndexChanged;
             // 
@@ -268,7 +268,7 @@ namespace FileInfoViewer
             label2.Name = "label2";
             label2.Size = new Size(74, 15);
             label2.TabIndex = 1;
-            label2.Text = "Copy button";
+            label2.Text = "Copy/open button";
             // 
             // grpLayout
             // 

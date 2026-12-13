@@ -296,6 +296,13 @@ encoding and whether there is a byte order mark (BOM).</li>
 <p>Next to many values there can be a small clipboard button that copies
 the value. Web addresses in the report can be clickable links. Both are
 set in the <a href="#settings">settings</a>.</p>
+<p>Next to a block of JSON text (such as the <code>prompt</code> and
+<code>workflow</code> of an AI picture) there is also an
+<strong>open</strong> button (an arrow). It opens the JSON in a new
+browser tab as a tree: parts fold open and closed, long texts are shown
+as readable paragraphs, links between ComfyUI nodes can be clicked, and
+a search box finds keys and values. The open button is shown or hidden
+together with the copy button.</p>
 <h2 id="settings">Settings</h2>
 <p>Choose <strong>Tools &gt; Settings</strong>. Changes are saved at
 once in
@@ -314,8 +321,9 @@ setting).</li>
 </ul>
 <h3 id="show">Show</h3>
 <ul>
-<li><strong>Copy button</strong>: <strong>No</strong>,
-<strong>Yes</strong>, or <strong>Yes on hover over</strong>.</li>
+<li><strong>Copy/open button</strong>: <strong>No</strong>,
+<strong>Yes</strong>, or <strong>Yes on hover over</strong>. It sets
+both the copy button and the open button next to JSON text.</li>
 <li><strong>Owner</strong>: show the owner of the file.</li>
 <li><strong>File attributes</strong>: show attributes such as Read-only
 and Hidden.</li>
