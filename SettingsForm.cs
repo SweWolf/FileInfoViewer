@@ -9,6 +9,11 @@ public partial class SettingsForm : Form
         InitializeComponent();
         // The Designer sets ClientSize before FixedDialog/ControlBox, which leaves the client area too short
         ClientSize = new Size(ClientSize.Width, grpUpdates.Bottom + LogicalToDeviceUnits(12));
+        // On a small screen the window is cut to the screen's height and scrolls (the extra width is for the scroll bar)
+        AutoScroll = true;
+        var maxHeight = Screen.FromControl(this).WorkingArea.Height - (Height - ClientSize.Height) - LogicalToDeviceUnits(20);
+        if (ClientSize.Height > maxHeight)
+            ClientSize = new Size(ClientSize.Width + SystemInformation.VerticalScrollBarWidth, maxHeight);
         SettingsService.FixButtonStyles(this);
 
         components ??= new System.ComponentModel.Container(); // disposes the tooltip with the form
@@ -59,6 +64,9 @@ public partial class SettingsForm : Form
         optCustContWidthPerc.Checked = settings.CustomContentWidthUnit == "%";
         UpdateCustomWidthVisibility();
 
+        var reportIndex = cboReportStyle.Items.IndexOf(settings.ReportStyle);
+        cboReportStyle.SelectedIndex = reportIndex >= 0 ? reportIndex : 0; // default: "Light"
+
         var styleIndex = cboStyle.Items.IndexOf(settings.AppStyle);
         cboStyle.SelectedIndex = styleIndex >= 0 ? styleIndex : cboStyle.Items.IndexOf("System");
 
@@ -100,6 +108,7 @@ public partial class SettingsForm : Form
             CustomContentWidth       = txtCustomContentWidth.Text.Trim(),
             CustomContentWidthUnit   = optCustContWidthPerc.Checked ? "%" : "px",
             AppStyle                 = cboStyle.SelectedItem?.ToString() ?? "System",
+            ReportStyle              = cboReportStyle.SelectedItem?.ToString() ?? "Light",
         });
     }
 
@@ -140,6 +149,8 @@ public partial class SettingsForm : Form
     private void txtCustomContentWidth_TextChanged(object sender, EventArgs e) => SaveSettings();
 
     private void optCustContWidthUnit_CheckedChanged(object sender, EventArgs e) => SaveSettings();
+
+    private void cboReportStyle_SelectedIndexChanged(object sender, EventArgs e) => SaveSettings();
 
     private void cboStyle_SelectedIndexChanged(object sender, EventArgs e)
     {

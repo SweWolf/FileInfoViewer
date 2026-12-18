@@ -39,6 +39,7 @@ a { color: #1a73e8; }
 .hit { background: #fff3a0; }
 .flash { animation: fl 1.6s; }
 @keyframes fl { from { background: #ffd54f; } to { background: transparent; } }
+/*THEME*/
 </style></head>
 <body>
 <div class="bar"><h1 id="ttl">JSON</h1>
@@ -147,5 +148,21 @@ try {
   document.getElementById('tree').appendChild(build(null, root, 0, null));
 } catch (e) { document.getElementById('tree').textContent = 'The text is not valid JSON: ' + e.message; }
 </script></body></html>
+""";
+
+    /// <summary>Dark color scheme for the viewer page (put in place of the /*THEME*/ marker when the report style is Dark).</summary>
+    public const string DarkCss = """
+body { background: #14161c; color: #d8dce6; color-scheme: dark; }
+.bar { background: #0d0f14; }
+#tree { background: #1d2029; border-color: #343a4a; }
+details > summary:hover { background: #242938; }
+.kids { border-left-color: #343a4a; }
+.k { color: #c792ea; } .s { color: #8fc7e8; } .n { color: #f28b82; } .b { color: #82aaff; } .z { color: #8a92a8; }
+.meta { color: #8a92a8; }
+.lbl { color: #6fd39b; }
+.txt { background: #181b23; border-color: #343a4a; color: #cfe3f2; }
+.cp { background: #232733; border-color: #444b5e; color: #9aa3b8; }
+a { color: #8ab4f8; }
+.hit { background: #6b5a10; color: #fff; }
 """;
 }

@@ -125,6 +125,7 @@ Settings are stored at `%AppData%\SweWolfSoftware\FileInfoViewer\settings.json` 
 ### Layout
 | Setting | Description |
 |---|---|
+| Report style | Colors of the HTML report: Light, Dark, or System (follows the browser/Windows) |
 | Content width | Max width of the report content area: Narrow (800px), Normal (1100px), Wide (1400px), Very wide (1800px), Full width, or Custom (enter your own pixel or percentage value) |
 
 ### Web links

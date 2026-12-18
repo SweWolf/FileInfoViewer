@@ -268,6 +268,8 @@ Choose **Tools > Settings**. Changes are saved at once in
 - **Content width**: how wide the report is: **Narrow (800px)**, **Normal (1100px)**, **Wide
   (1400px)**, **Very wide (1800px)**, **Full width** or **Custom**. With **Custom**, enter a
   number and choose **Pixels** or **Percent**.
+- **Report style** (new in version 1.6.0): the colors of the report and of the JSON tree view:
+  **Light**, **Dark**, or **System** (dark when the browser or Windows is in dark mode).
 
 ### Warnings
 

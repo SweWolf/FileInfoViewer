@@ -53,6 +53,8 @@ namespace FileInfoViewer
             txtCustomContentWidth = new TextBox();
             cboContentWidth = new ComboBox();
             label4 = new Label();
+            cboReportStyle = new ComboBox();
+            label6 = new Label();
             groupBox1 = new GroupBox();
             chkWebLinksClickable = new CheckBox();
             groupBox2 = new GroupBox();
@@ -272,6 +274,8 @@ namespace FileInfoViewer
             // 
             // grpLayout
             // 
+            grpLayout.Controls.Add(cboReportStyle);
+            grpLayout.Controls.Add(label6);
             grpLayout.Controls.Add(optCustContWidthPerc);
             grpLayout.Controls.Add(optCustContWidthPx);
             grpLayout.Controls.Add(txtCustomContentWidth);
@@ -279,10 +283,30 @@ namespace FileInfoViewer
             grpLayout.Controls.Add(label4);
             grpLayout.Location = new Point(14, 556);
             grpLayout.Name = "grpLayout";
-            grpLayout.Size = new Size(360, 114);
+            grpLayout.Size = new Size(360, 152);
             grpLayout.TabIndex = 4;
             grpLayout.TabStop = false;
             grpLayout.Text = "Layout";
+            // 
+            // cboReportStyle
+            // 
+            cboReportStyle.DropDownStyle = ComboBoxStyle.DropDownList;
+            cboReportStyle.FormattingEnabled = true;
+            cboReportStyle.Items.AddRange(new object[] { "Light", "Dark", "System" });
+            cboReportStyle.Location = new Point(106, 117);
+            cboReportStyle.Name = "cboReportStyle";
+            cboReportStyle.Size = new Size(202, 23);
+            cboReportStyle.TabIndex = 5;
+            cboReportStyle.SelectedIndexChanged += cboReportStyle_SelectedIndexChanged;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(20, 120);
+            label6.Name = "label6";
+            label6.Size = new Size(70, 15);
+            label6.TabIndex = 4;
+            label6.Text = "Report style";
             // 
             // optCustContWidthPerc
             // 
@@ -396,7 +420,7 @@ namespace FileInfoViewer
             // grpWarnings
             // 
             grpWarnings.Controls.Add(chkWarnWrongExtension);
-            grpWarnings.Location = new Point(14, 682);
+            grpWarnings.Location = new Point(14, 720);
             grpWarnings.Name = "grpWarnings";
             grpWarnings.Size = new Size(360, 54);
             grpWarnings.TabIndex = 5;
@@ -419,7 +443,7 @@ namespace FileInfoViewer
             // grpUpdates
             // 
             grpUpdates.Controls.Add(chkCheckForUpdates);
-            grpUpdates.Location = new Point(14, 748);
+            grpUpdates.Location = new Point(14, 786);
             grpUpdates.Name = "grpUpdates";
             grpUpdates.Size = new Size(360, 54);
             grpUpdates.TabIndex = 0;
@@ -443,7 +467,7 @@ namespace FileInfoViewer
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(388, 814);
+            ClientSize = new Size(388, 852);
             Controls.Add(grpUpdates);
             Controls.Add(grpWarnings);
             Controls.Add(groupBox2);
@@ -499,6 +523,8 @@ namespace FileInfoViewer
         private GroupBox grpLayout;
         private ComboBox cboContentWidth;
         private Label label4;
+        private ComboBox cboReportStyle;
+        private Label label6;
         private GroupBox groupBox1;
         private CheckBox chkWebLinksClickable;
         private RadioButton optCustContWidthPx;

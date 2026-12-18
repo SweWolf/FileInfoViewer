@@ -46,6 +46,47 @@ public static class HtmlReportGenerator
         catch { return ""; }
     }
 
+    // Dark color scheme for the report. The report's own inline styles (colors written into the HTML) are overridden
+    // with attribute selectors, so the generator code doesn't need a second set of colors.
+    private const string DarkCss = """
+  body { background: #14161c; color: #d8dce6; color-scheme: dark; }
+  .card { background: #1d2029; box-shadow: 0 2px 12px rgba(0,0,0,.5); }
+  .card-header { background: #232733; border-bottom-color: #343a4a; color: #c4cada; }
+  .card-header .badge { background: #3a5a9a; }
+  td { border-bottom-color: #2a2f3c; }
+  td:first-child { color: #9aa3b8; }
+  td:last-child { color: #d8dce6; }
+  tr:hover td { background: #242938; }
+  .hash { color: #7fb3e6; }
+  .attr-chip { background: #243656; color: #8ab4f8; }
+  .warn-chip { background: #4a3d12; color: #f0c860; }
+  .more-tags { border-top-color: #2a2f3c; }
+  .more-tags summary, .inline-more summary { color: #8ab4f8; }
+  .more-tags summary:hover { background: #242938; }
+  .more-tags[open] summary { border-bottom-color: #2a2f3c; }
+  .size-big { color: #8ab4f8; }
+  .copy-btn { border-color: #444b5e; color: #8a92a8; }
+  .copy-btn:hover { background: #243656; color: #8ab4f8; border-color: #4a6aa0; }
+  .json-block { background: #181b23; border-color: #343a4a; color: #d0d5e2; }
+  .jk { color: #c792ea; } .js { color: #8fc7e8; } .jn { color: #f28b82; }
+  .jb { color: #82aaff; } .jz { color: #8a92a8; }
+  a { color: #8ab4f8; }
+  [style*="border-top:1px solid #e8eaf0"] { border-top-color: #343a4a !important; }
+  [style*="border-bottom:1px solid #f0f2f5"] { border-bottom-color: #2a2f3c !important; }
+  [style*="background:#fafbff"] { background: #232733 !important; }
+  [style*="color:#666"] { color: #9aa3b8 !important; }
+  [style*="color:#222"], [style*="color:#333"] { color: #d8dce6 !important; }
+  [style*="color:#888"], [style*="color:#999"] { color: #8a92a8 !important; }
+""";
+
+    // "Dark" always, "System" only when the browser or Windows is in dark mode, anything else (Light) adds nothing.
+    private static string ThemeCss(string style, string darkCss) => style switch
+    {
+        "Dark"   => darkCss,
+        "System" => "@media (prefers-color-scheme: dark) {" + Environment.NewLine + darkCss + "}",
+        _        => "",
+    };
+
     private static string BuildHtml(FileInfoModel model)
     {
         var sb = new StringBuilder();
@@ -131,6 +172,7 @@ public static class HtmlReportGenerator
                 max-height: 420px; overflow-y: auto; color: #333; display: block; margin: .1rem 0; }
   .jk { color: #7b2fbe; } .js { color: #1a5276; } .jn { color: #c0392b; }
   .jb { color: #1565c0; } .jz { color: #999; }
+{{ThemeCss(settings.ReportStyle, DarkCss)}}
 </style>
 <script>
 function copyFileName(btn) {
@@ -166,7 +208,7 @@ function openJsonView(btn){
 </script>
 </head>
 <body>
-<template id="viewer-tpl">{{JsonViewerPage.Template}}</template>
+<template id="viewer-tpl">{{JsonViewerPage.Template.Replace("/*THEME*/", ThemeCss(settings.ReportStyle, JsonViewerPage.DarkCss))}}</template>
 <div class="header">
   <div class="icon">{{icon}}</div>
   <div>

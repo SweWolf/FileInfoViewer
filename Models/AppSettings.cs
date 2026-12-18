@@ -67,4 +67,7 @@ public class AppSettings
 
     /// <summary>Application window color scheme: "Light", "Dark", or "System".</summary>
     public string AppStyle { get; set; } = "System";
+
+    /// <summary>Color scheme of the HTML report: "Light", "Dark", or "System" (follows the browser/Windows).</summary>
+    public string ReportStyle { get; set; } = "Light";
 }
